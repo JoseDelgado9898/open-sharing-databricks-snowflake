@@ -37,4 +37,4 @@ A self-contained Databricks notebook that sets up **Delta Sharing (Open Sharing)
 
 - The recipient token is rotated automatically if the activation link has already been used (e.g. on a re-run) — no manual cleanup needed.
 - The share, recipient, and table-share relationship are all idempotent, so the notebook is safe to re-run.
-- `CATALOG_URI` is built from the recipient's activation link host rather than `spark.databricks.workspaceUrl`, since Delta Sharing endpoints live on the metastore's region/shard host, which can differ from the workspace's own subdomain.
+- The Iceberg REST endpoint uses a bare metastore UUID and a Delta Sharing–specific host, which can be different from your workspace's own URL. The notebook figures both out for you, so you don't need to construct this endpoint by hand.
